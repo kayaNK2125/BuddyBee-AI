@@ -182,7 +182,7 @@ namespace BuddyBee.Api.Services
             return _client;
         }
 
-        public async Task<string> GenerateReply(
+        public virtual async Task<string> GenerateReply(
             string message,
             List<Message> history,
             string memoryContext)

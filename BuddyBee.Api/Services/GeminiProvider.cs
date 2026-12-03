@@ -121,7 +121,7 @@ Your job is to help the user think better, build better, and make better decisio
             return _client;
         }
 
-        public async Task<string> GenerateReply( // Implement the IAIProvider interface
+        public virtual async Task<string> GenerateReply( // Implement the IAIProvider interface
         string message,
         List<Message> history,
         string memoryContext)
