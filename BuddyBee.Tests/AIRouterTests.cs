@@ -166,4 +166,46 @@ public class AIRouterTests
 
         Assert.Equal("USER_KEY_MISSING", ex.InnerException?.Message);
     }
+
+    
+    // ---------- 5xx fallback ----------
+
+    [Theory]
+    [InlineData("500 Internal Server Error")]
+    [InlineData("502 Bad Gateway")]
+    [InlineData("504 Gateway Timeout")]
+    public async Task GenerateReply_ServerErrorOnFirstProvider_FallsBackToSecondProvider(string errorText)
+    {
+        // Arrange
+        var config = MakeConfigWithBothServerKeys();
+        var keys = new ProviderKeyContext();
+        var gemini = new FakeGemini(config, keys, error: MakeProviderError("Gemini", errorText));
+        var openAI = new FakeOpenAI(config, keys, reply: "openai reply");
+        var router = new AIRouter(gemini, openAI, keys, config);
+
+        // Act
+        var result = await router.GenerateReply("hello", new List<Message>(), "");
+
+        // Assert
+        Assert.Equal("OpenAI", result.Provider);
+        Assert.Equal(1, openAI.CallCount);
+    }
+
+    [Fact]
+    public async Task GenerateReply_ErrorMentionsNumber5000_DoesNotFallBack()
+    {
+        // Arrange
+        var config = MakeConfigWithBothServerKeys();
+        var keys = new ProviderKeyContext();
+        var gemini = new FakeGemini(config, keys,
+            error: MakeProviderError("Gemini", "Request has 5000 tokens, which is too many"));
+        var openAI = new FakeOpenAI(config, keys, reply: "openai reply");
+        var router = new AIRouter(gemini, openAI, keys, config);
+
+        // Act + Assert
+        await Assert.ThrowsAsync<AIProviderException>(
+            () => router.GenerateReply("hello", new List<Message>(), ""));
+
+        Assert.Equal(0, openAI.CallCount);
+    }
 }

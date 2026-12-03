@@ -58,7 +58,7 @@ namespace BuddyBee.Api.Services
                 message.Contains("timed out") ||
                 message.Contains("connection") ||
                 message.Contains("network") ||
-                message.Contains("503") ||
+                System.Text.RegularExpressions.Regex.IsMatch(message, @"\b(500|502|503|504)\b") ||
                 message.Contains("unavailable"))
             {
                 return true;
