@@ -1,8 +1,16 @@
 # BuddyBee AI
 
+![CI](https://github.com/kayaNK2125/BuddyBee-AI/actions/workflows/ci.yml/badge.svg?branch=main)
+
 **An open-source, self-hostable AI assistant framework built around interchangeable AI providers, persistent memory, and practical tools.**
 
-> **Status:** Public v1.2.0 · The hosted demo is currently offline; BuddyBee is a self-host only project.
+> **Status:** Public v1.2.0 · [Live demo](https://buddy-bee-ai.vercel.app) (bring your own API key) · Self-hostable
+
+**About the live demo**
+- **Bring your own key.** Open Settings and paste a Gemini or OpenAI key. The demo server has no AI keys of its own. Your key is sent with each request and is never stored in the database. If you don't want your key to pass through a demo server, self-host BuddyBee.
+- **First load can be slow.** The demo runs on a free host that sleeps when idle. Waking up usually takes 10 to 30 seconds.
+- **Web search is on**, powered by the demo's Tavily key. Your search words are sent to Tavily.
+- **No login.** Don't put sensitive information in the demo.
 
 BuddyBee is designed as an extensible AI assistant environment rather than a wrapper around a single model. It provides a structured application layer that decouples model providers, conversational memory, tools, and persistence, allowing each component to operate and evolve independently.
 
@@ -202,7 +210,7 @@ BuddyBee reads settings from environment variables or .NET configuration files (
 
 ## Running Tests
 
-BuddyBee includes a comprehensive xUnit test suite for the calculator engine, expression parser, and arbitrary-precision rational arithmetic:
+BuddyBee includes an xUnit test suite covering the calculator engine, expression parser, arbitrary-precision arithmetic, the time tool, and the AI router (provider fallback and key rules):
 
 ```bash
 # Run backend tests
@@ -238,13 +246,13 @@ npm run build
 
 ## Deployment
 
-The project was previously deployed on the following stack; the hosted demo is currently offline:
+The live demo runs on the following stack:
 
 ```text
 Vercel
    |
    v
-Railway
+Render (free)
    |
    v
 MongoDB Atlas
@@ -252,6 +260,10 @@ MongoDB Atlas
    v
 Gemini / OpenAI
 ```
+
+Notes from running it:
+- Free Render services sleep after about 15 minutes of inactivity.
+- If Gemini answers "User location is not supported", try a different host region. The demo runs in Oregon (US West).
 
 ---
 
