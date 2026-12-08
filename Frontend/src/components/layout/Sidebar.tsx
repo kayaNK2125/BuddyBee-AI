@@ -144,6 +144,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           <span className="footer-status-tag">
             {apiHealth === 'healthy' && 'Online'}
             {apiHealth === 'checking' && 'Checking...'}
+            {apiHealth === 'waking' && 'Waking up (~15 s)...'}
             {apiHealth === 'offline' && 'Offline'}
             {apiHealth === 'degraded' && 'Degraded'}
           </span>

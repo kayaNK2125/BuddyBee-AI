@@ -176,13 +176,18 @@ export const ConversationProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   // Ping backend to check health on mount
   const checkHealth = useCallback(async () => {
+    setApiHealth('checking');
+    for (let attempt = 1; attempt <= 5; attempt++) {
     try {
-      setApiHealth('checking');
       await api.ping();
       setApiHealth('healthy');
+      return;
     } catch {
-      setApiHealth('offline');
+      setApiHealth('waking');
+      await new Promise(resolve => setTimeout(resolve, 3000)); 
     }
+    }   
+    setApiHealth('offline');
   }, []);
 
   useEffect(() => {
