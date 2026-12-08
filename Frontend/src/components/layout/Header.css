@@ -118,7 +118,8 @@
   box-shadow: 0 0 8px var(--color-status-online);
 }
 
-.health-checking .status-dot {
+.health-checking .status-dot,
+.health-waking .status-dot {
   background: var(--color-status-degraded);
   animation: pulse 1s infinite;
 }

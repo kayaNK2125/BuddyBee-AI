@@ -7,7 +7,7 @@ export type ChrysalisState =
   | 'responding'
   | 'error';
 
-export type ApiHealth = 'checking' | 'healthy' | 'degraded' | 'offline';
+export type ApiHealth = 'checking' | 'healthy' | 'degraded' | 'offline' | 'waking';
 
 export interface Message {
   id: string;
